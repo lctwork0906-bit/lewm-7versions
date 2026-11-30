@@ -1,0 +1,21 @@
+[cliph] 采样...
+[cliph] test 共 10166 帧，用时 0s
+[cliph] 分层采样 1569 帧（8方位×5距离，每格<=50）
+[cliph] 读 4 路相机 (1569, 4, 3, 224, 224) 用时 102s
+[cliph] 4 路相机相似度里各相机与"目标在前方"的原始相关（不依赖约定）:
+'(ReadTimeoutError("HTTPSConnectionPool(host='hf-mirror.com', port=443): Read timed out. (read timeout=10)"), '(Request ID: 44e10480-e564-46f9-9913-d0aa5cbbaded)')' thrown while requesting HEAD https://hf-mirror.com/openai/clip-vit-base-patch16/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+[cliph] 参考图命中 93 个目标物，缺 0 个
+[cliph]   编码 0/1569 帧 (1s)
+[cliph]   编码 640/1569 帧 (12s)
+[cliph]   编码 1280/1569 帧 (23s)
+Traceback (most recent call last):
+  File "probe_cliph.py", line 254, in <module>
+    main()
+  File "probe_cliph.py", line 244, in main
+    S, IF = clip_scores(IMG, fr, dict(clip=clip, cp=cp))
+  File "probe_cliph.py", line 137, in clip_scores
+    IF[i:i + 32, c] = z[c * 32:c * 32 + min(32, N - i)]
+RuntimeError: The expanded size of the tensor (1) must match the existing size (0) at non-singleton dimension 0.  Target sizes: [1, 512].  Tensor sizes: [0, 512]

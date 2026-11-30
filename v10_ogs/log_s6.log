@@ -1,0 +1,23 @@
+[ogs] 载入参考图特征 (2022, 768)
+[ogs] ===== 阶段6 根因诊断：目标在实拍图里有多大、可不可分、域差差在哪 =====
+[ogs] 实拍帧(前方±45°) train 32214 其中可见 1.000 | test 5509 其中可见 1.000
+[ogs] 目标像素面积（128格→224比例，带宽19列/±25%深度窗；对照=不可见帧）：
+[ogs]   <2m    可见帧面积中位   0.0 格 → 224图上约    0 px² / 等效  0.0 px 边长 | 不可见帧   nan 格
+[ogs]   2-5m   可见帧面积中位   0.0 格 → 224图上约    0 px² / 等效  0.0 px 边长 | 不可见帧   nan 格
+[ogs]   5-10m  可见帧面积中位   4.0 格 → 224图上约   12 px² / 等效  3.5 px 边长 | 不可见帧   nan 格
+[ogs]   10-20m 可见帧面积中位  22.0 格 → 224图上约   67 px² / 等效  8.2 px 边长 | 不可见帧   nan 格
+[ogs]   >20m   可见帧面积中位  74.5 格 → 224图上约  228 px² / 等效 15.1 px 边长 | 不可见帧   nan 格
+[ogs] 存在性探针（只看"目标在不在这个 128px 窗里"）总体 AUC nan
+[ogs] 域判别器（参考图 vs 实拍帧）准确率 0.000  （0.5=分不开=没有域差）
+Traceback (most recent call last):
+  File "ogs_cls.py", line 619, in <module>
+    main()
+  File "ogs_cls.py", line 510, in main
+    stage6(man, names, FEAT, dino, CLS, C2I, tri, noun)
+  File "ogs_cls.py", line 490, in stage6
+    log('  MMD(实拍帧, 参考图-%-11s) = %.4f' % (nm, mmd_rbf(TEF, FD[nm])))
+  File "ogs_cls.py", line 391, in mmd_rbf
+    X = np.asarray(X[rng.choice(len(X), min(m, len(X)), replace=False)], np.float64)
+  File "/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/torch/_tensor.py", line 1032, in __array__
+    return self.numpy().astype(dtype, copy=False)
+TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.

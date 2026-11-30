@@ -1,0 +1,22 @@
+/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
+[nat] 采样 20/74 分片 (6s)
+[nat] 采样 40/74 分片 (15s)
+[nat] 采样 60/74 分片 (22s)
+[nat] 采集 214 帧，平均候选 26
+[nat] 提特征：scene 214 + patch 5607 (47s)
+Traceback (most recent call last):
+  File "selectnet.py", line 241, in <module>
+    main()
+  File "selectnet.py", line 177, in main
+    pos_arr = np.stack([r['pos'] for r in records])
+  File "<__array_function__ internals>", line 200, in stack
+  File "/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/numpy/core/shape_base.py", line 464, in stack
+    raise ValueError('all input arrays must have the same shape')
+ValueError: all input arrays must have the same shape
+]   ep20 loss=1.771 train=0.488 val_top1=0.346 val_top3=0.577 (271s)
+[nat]   ep25 loss=1.503 train=0.543 val_top1=0.327 val_top3=0.596 (271s)
+[nat]   ep30 loss=1.222 train=0.611 val_top1=0.250 val_top3=0.596 (271s)
+[nat]   ep35 loss=0.905 train=0.747 val_top1=0.231 val_top3=0.558 (271s)
+[nat]   ep40 loss=0.562 train=0.858 val_top1=0.173 val_top3=0.500 (272s)
+[nat] chance≈1/23=0.043 | 总耗时 272s

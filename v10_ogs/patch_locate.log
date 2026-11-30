@@ -1,0 +1,8 @@
+[nat] 有效目标中心 881/1000
+[nat] patch 特征就绪 torch.Size([1000, 16, 16, 768]) (12s)
+Traceback (most recent call last):
+  File "patch_locate.py", line 132, in <module>
+    main()
+  File "patch_locate.py", line 106, in main
+    m = (s @ r.T).max(1).view(P, P)         # 每个场景patch对参考的最大相似
+AttributeError: 'torch.return_types.max' object has no attribute 'view'

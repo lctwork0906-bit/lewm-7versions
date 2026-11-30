@@ -1,0 +1,19 @@
+/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
+[nat] 采样 20/74 (10s)
+[nat] 采样 40/74 (25s)
+[nat] 采样 60/74 (37s)
+[nat] 采集 390 帧，平均候选 25
+[nat] 提特征 scene 390 + patch 9813 (189s)
+[nat] 缓存已写 selectnet2_feat_15.npz
+[nat] ---- 免训练：cos(候选,目标参考) 排序 ----
+[nat]   n=384 top1=0.240 top3=0.461 中位排名4.0 (chance≈1/25)
+[nat] train 315 val 69
+[nat]   ep01 loss=3.091 val_top1=0.435 val_top3=0.696 (600s)
+[nat]   ep05 loss=2.463 val_top1=0.449 val_top3=0.667 (600s)
+[nat]   ep10 loss=2.176 val_top1=0.406 val_top3=0.725 (600s)
+[nat]   ep15 loss=1.993 val_top1=0.406 val_top3=0.696 (600s)
+[nat]   ep20 loss=1.728 val_top1=0.391 val_top3=0.696 (601s)
+[nat]   ep25 loss=1.462 val_top1=0.348 val_top3=0.681 (601s)
+[nat]   ep30 loss=1.137 val_top1=0.333 val_top3=0.652 (601s)
+[nat] 最佳 val_top1=0.449 | 总耗时 601s

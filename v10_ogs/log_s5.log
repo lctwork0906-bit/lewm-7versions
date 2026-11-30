@@ -1,0 +1,28 @@
+[ogs] 载入参考图特征 (2022, 768)
+[ogs] ===== 阶段5 域差对齐：参考图先糊化/降采样再训，能否追上实拍帧 =====
+[ogs] 实拍帧 5509 张，特征就绪（干净 / 模糊σ2 两种测试条件）
+[ogs] 参考图各级退化特征就绪
+[ogs]   原始(对照)          参考图val 0.806 | 干净实拍: gaze 0.100 off45 0.094 差+0.006 top5 0.209 | 模糊实拍σ2: gaze 0.068 off45 0.066 差+0.002 top5 0.200
+[ogs]                   分距离 <2m 0.187  2-5m 0.165  5-10m 0.126  10-20m 0.055  >20m 0.042
+[ogs]   模糊σ2            参考图val 0.801 | 干净实拍: gaze 0.085 off45 0.081 差+0.004 top5 0.213 | 模糊实拍σ2: gaze 0.065 off45 0.061 差+0.004 top5 0.172
+[ogs]                   分距离 <2m 0.171  2-5m 0.129  5-10m 0.117  10-20m 0.044  >20m 0.032
+[ogs]   模糊σ4            参考图val 0.673 | 干净实拍: gaze 0.087 off45 0.090 差-0.003 top5 0.217 | 模糊实拍σ2: gaze 0.076 off45 0.072 差+0.004 top5 0.193
+[ogs]                   分距离 <2m 0.166  2-5m 0.128  5-10m 0.127  10-20m 0.047  >20m 0.020
+[ogs]   降采样96           参考图val 0.782 | 干净实拍: gaze 0.106 off45 0.102 差+0.004 top5 0.220 | 模糊实拍σ2: gaze 0.068 off45 0.066 差+0.002 top5 0.198
+[ogs]                   分距离 <2m 0.179  2-5m 0.164  5-10m 0.139  10-20m 0.062  >20m 0.047
+[ogs]   降采样64           参考图val 0.725 | 干净实拍: gaze 0.110 off45 0.113 差-0.003 top5 0.244 | 模糊实拍σ2: gaze 0.069 off45 0.063 差+0.006 top5 0.212
+[ogs]                   分距离 <2m 0.187  2-5m 0.169  5-10m 0.143  10-20m 0.066  >20m 0.047
+[ogs]   降采样32           参考图val 0.488 | 干净实拍: gaze 0.051 off45 0.045 差+0.006 top5 0.183 | 模糊实拍σ2: gaze 0.051 off45 0.050 差+0.001 top5 0.153
+[ogs]                   分距离 <2m 0.109  2-5m 0.087  5-10m 0.060  10-20m 0.029  >20m 0.017
+[ogs]   模糊σ2+降64        参考图val 0.735 | 干净实拍: gaze 0.099 off45 0.096 差+0.003 top5 0.236 | 模糊实拍σ2: gaze 0.072 off45 0.072 差+0.000 top5 0.190
+[ogs]                   分距离 <2m 0.190  2-5m 0.155  5-10m 0.128  10-20m 0.055  >20m 0.044
+Traceback (most recent call last):
+  File "ogs_cls.py", line 498, in <module>
+    main()
+  File "ogs_cls.py", line 389, in main
+    stage5(man, names, FEAT, dino, CLS, C2I, tri, noun)
+  File "ogs_cls.py", line 353, in stage5
+    head = fit_head(Fd[torch.tensor(tri, device=dev)], ytr, len(CLS))
+  File "ogs_cls.py", line 180, in fit_head
+    zt, yt = Z[keep], yt[keep]
+IndexError: The shape of the mask [3660] at index 0 does not match the shape of the indexed tensor [915, 768] at index 0

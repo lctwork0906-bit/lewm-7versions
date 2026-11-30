@@ -1,0 +1,21 @@
+[cliph] 采样...
+[cliph] test 共 10166 帧，用时 0s
+[cliph] 分层采样 1569 帧（8方位×5距离，每格<=50）
+[cliph] 读 4 路相机 (1569, 4, 3, 224, 224) 用时 69s
+[cliph] 4 路相机相似度里各相机与"目标在前方"的原始相关（不依赖约定）:
+/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+[cliph] 参考图命中 93 个目标物，缺 0 个
+[cliph]   编码 0/1569 帧 (1s)
+[cliph]   编码 640/1569 帧 (13s)
+[cliph]   编码 1280/1569 帧 (25s)
+Traceback (most recent call last):
+  File "probe_cliph.py", line 255, in <module>
+    main()
+  File "probe_cliph.py", line 245, in main
+    S, IF = clip_scores(IMG, fr, dict(clip=clip, cp=cp))
+  File "probe_cliph.py", line 143, in clip_scores
+    out['富描述文本'] = torch.einsum('nd,ncd->nc', td, IF).cpu().numpy()
+  File "/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/torch/functional.py", line 377, in einsum
+    return _VF.einsum(equation, operands)  # type: ignore[attr-defined]
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu! (when checking argument for argument mat2 in method wrapper_CUDA_bmm)

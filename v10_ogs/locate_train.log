@@ -1,0 +1,8 @@
+[nat] patch 特征就绪 (102s)
+[nat] train 689  val 192
+Traceback (most recent call last):
+  File "locate_train.py", line 157, in <module>
+    main()
+  File "locate_train.py", line 148, in main
+    d = np.sqrt((predp[:, 0] - gt[va_idx, 0])**2 + (predp[:, 1] - gt[va_idx, 1])**2)
+IndexError: index 883 is out of bounds for axis 0 with size 881

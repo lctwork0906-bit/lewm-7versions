@@ -1,0 +1,13 @@
+[nat] 实拍帧 1000  blob=(1000, 224, 224, 3) full=(1000, 224, 224, 3)
+[nat] 特征就绪 blob=(1000, 768) full=(1000, 768) (10s)
+[nat] ---- 参考库 B（实拍切图, leave-one-out）----
+TypeError: only size-1 arrays can be converted to Python scalars
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "real_ref.py", line 112, in <module>
+    main()
+  File "real_ref.py", line 81, in main
+    SUM[j, c] = Fb[others].sum(0)
+ValueError: setting an array element with a sequence.

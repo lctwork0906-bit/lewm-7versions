@@ -1,0 +1,32 @@
+[nat] 载入 ImageOGS 表 102866 条
+[nat] 采样计划 1000 帧：{'<2m': 200, '2-5m': 200, '5-10m': 200, '10-20m': 200, '>20m': 200}
+[nat] 参考图 2022 张，train 915 / val 211 实例，闭集名词 188，chance 0.53%
+[nat] 参考图 train 915 / val 211，名词 188
+[nat] 实拍帧 1000 张（chance 0.53%）
+[nat] ---- 训练量/容量扫荡（参考图特征，raw）----
+[nat]   配置                    val       整幅     注视20     错位20    注视−错位
+[nat]   线性 400ep            0.806    0.146    0.160    0.142   +0.018
+[nat]   线性 1500ep           0.806    0.146    0.159    0.142   +0.017
+[nat]   线性 4000ep           0.806    0.146    0.159    0.142   +0.017
+[nat]   线性 8000ep           0.806    0.146    0.159    0.142   +0.017
+[nat]   线性 4k ls0.1         0.806    0.148    0.161    0.140   +0.021
+[nat]   线性 4k lr0.01        0.806    0.146    0.160    0.142   +0.018
+[nat]   MLP512 4k           0.839    0.147    0.146    0.135   +0.011
+[nat]   最佳配置: 线性 4k ls0.1 (注视±20° 0.161)
+[nat] ---- 无监督域对齐（CORAL：参考图特征重染到实拍帧统计）----
+[nat]   配置                    val       整幅     注视20     错位20    注视−错位
+[nat]   去均值                 0.810    0.151    0.158    0.138   +0.020
+Traceback (most recent call last):
+  File "head_sweep.py", line 140, in <module>
+    main()
+  File "head_sweep.py", line 130, in main
+    h = fit(F.normalize(torch.tensor(Xc, device=dev), dim=1), np.asarray(ytr), len(CLS), **best[2])
+  File "head_sweep.py", line 40, in fit
+    F.cross_entropy(head(Xtr), yt, label_smoothing=ls).backward()
+  File "/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/torch/nn/modules/linear.py", line 114, in forward
+    return F.linear(input, self.weight, self.bias)
+RuntimeError: mat1 and mat2 must have the same dtype, but got Double and Float

@@ -1,0 +1,20 @@
+[ogs] 参考图索引建好：2022 个资产名
+[ogs] manifest 建好：2022 个实例，254 个名词
+[ogs]   读图 400/2022
+[ogs]   读图 800/2022
+[ogs]   读图 1200/2022
+[ogs]   读图 1600/2022
+[ogs]   读图 2000/2022
+[ogs] 参考图缓存完成 2022 张，失败 0
+[ogs] 参考图特征已算并缓存 (2022, 768)
+[ogs] ===== 阶段1 参考图上的名词识别 =====
+[ogs] train 915 / val 211 / ood 910 实例，闭集名词 188，chance 0.532%
+[ogs] DINOv2+线性  train         n= 915 top1 1.000 top5 1.000
+[ogs] DINOv2+线性  val(实例未见)     n= 211 top1 0.806 top5 0.919
+[ogs] DINOv2+线性  ood(名词在闭集)    n= 716 top1 0.527 top5 0.758
+[ogs]              ood 里名词不在闭集的实例 194 个 (0.21)，闭集头无法答对
+/villa/lct25-srt/lewm_versions/v1/.venv/lib/python3.8/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+[ogs] CLIP零样本   val(实例未见)     n= 211 top1 0.370 top5 0.706
+[ogs] CLIP零样本   ood(含新名词)     n= 716 top1 0.391 top5 0.634
+[ogs] 结束
